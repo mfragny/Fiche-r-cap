@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Bibliothèque documentaire</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+h1{
+    color:#003366;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    font-size:16px;
+}
+
+.info{
+    margin-top:15px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Documentation Travaux</h1>
+
+<p>Sélectionnez une fiche :</p>
+
+<select id="documents" onchange="ouvrirDocument()">
+
+<option value="">--- Choisir une fiche ---</option>
+
+<optgroup label="Fiche Récap">
+    <option value="Fiche recap OP3.pdf">OP3 - Déroulage des Feeders CSRR</option>
+    <option value="Fiche recap OP4.pdf">OP4 - Dépose des Feeders MIDI</option>
+    <option value="Fiche recap OP5.pdf">OP5 - Supression des sectionnements MIDI</option>
+    <option value="Fiche04.pdf">OP6 - Rappel de la poutre et ouverture des armements</option>
+    <option value="Fiche05.pdf">OP7 - Déroulage du porteur CSRR</option>
+</optgroup>
+
+<optgroup label="Procédures">
+    <option value="Fiche06.pdf">Fiche 06 - Consignation</option>
+    <option value="Fiche07.pdf">Fiche 07 - Mise à la terre</option>
+    <option value="Fiche08.pdf">Fiche 08 - Travaux sous coupure</option>
+    <option value="Fiche09.pdf">Fiche 09 - Protection personnel</option>
+    <option value="Fiche10.pdf">Fiche 10 - EPI</option>
+</optgroup>
+
+</select>
+
+<div class="info">
+Scanner le QR Code puis sélectionner la fiche souhaitée.
+</div>
+
+<script>
+function ouvrirDocument() {
+    const fichier =
+        document.getElementById("documents").value;
+
+    if (fichier !== "") {
+        window.open(fichier, "_blank");
+    }
+}
+</script>
+
+</body>
+</html>
